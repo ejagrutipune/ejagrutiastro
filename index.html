@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="/ejagrutiastro/">
+    <title>Redirecting...</title>
+    <link rel="icon" type="image/jpeg" href="images/ejagruti_logo_final.png">
+    <script>
+        // Try multiple candidate paths and redirect to the first that exists.
+        (async function() {
+            const candidates = [
+                'homepage.html',
+                './homepage.html',
+                '/homepage.html',
+                '/ejagrutiastro/homepage.html'
+            ];
+
+            for (const p of candidates) {
+                try {
+                    const res = await fetch(p, { method: 'HEAD' });
+                    if (res.ok) {
+                        window.location.replace(p);
+                        return;
+                    }
+                } catch (e) {
+                    // ignore network errors and try next candidate
+                }
+            }
+
+            // Fallback: navigate to relative homepage.html
+            window.location.replace('homepage.html');
+        })();
+    </script>
+</head>
+<body>
+    <p>Redirecting to the homepage...</p>
+</body>
+</html>
