@@ -417,10 +417,14 @@ function loadMenuFromJson() {
 document.addEventListener('DOMContentLoaded', function() {
     // Allow access without prior Google sign-in. Use stored values when available.
     const userEmail = sessionStorage.getItem('userEmail') || null;
-    const userName = sessionStorage.getItem('userName') || 'User';
-    const safeUserName = formatUserName(userName);
+    const storedUserName = sessionStorage.getItem('userName');
+    const safeUserName = storedUserName ? formatUserName(storedUserName) : null;
 
-    document.getElementById('navWelcome').textContent = `Welcome ${safeUserName}`;
+    if (safeUserName) {
+        document.getElementById('navWelcome').textContent = `Welcome ${safeUserName}`;
+    } else {
+        document.getElementById('navWelcome').textContent = 'Welcome to eJagruti Astro';
+    }
     loadMenuFromJson();
 
     document.body.addEventListener('click', function(event) {
@@ -432,14 +436,13 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     const logoutLink = document.getElementById('logoutLink');
-    logoutLink.addEventListener('click', function(event) {
-        event.preventDefault();
-        sessionStorage.clear();
-
-            // Google Sign-In removed: no-op for disabling auto-select
-
-        window.location.href = 'index.html';
-    });
+    if (logoutLink) {
+        logoutLink.addEventListener('click', function(event) {
+            event.preventDefault();
+            sessionStorage.clear();
+            window.location.href = 'index.html';
+        });
+    }
 
     // Prevent right-click globally
     document.addEventListener('contextmenu', function(event) {
