@@ -1,8 +1,13 @@
 {
     "Planets": {
         "Mercury": [
-            "About_Mercury_Part2.png",
-            "Mercury_Part1.png"
+            "1_Mercury_In_General.png",
+            "2_Significations_Of_Mercury.png",
+            "3_Chandra_Vanshi_Mercury_Dasha.png",
+            "4_Mercury_Remedial_Part.png"
         ]
-    }
+    },
+    "Rules": [
+        "Parashari_Rules.png"
+    ]
 }
